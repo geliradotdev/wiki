@@ -35,7 +35,8 @@
     "docs/networking/rtn12+b1_stockfirmware_restore.md"
   ],
   "projects": [
-    "docs/projects/Matchup Capstone Project.md"
+    "docs/projects/Matchup Capstone Project.md",
+    "docs/projects/urlshorterner.md"
   ],
   "server": [
     "docs/server/adguardhome_orangepi.md",
