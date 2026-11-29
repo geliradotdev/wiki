@@ -1,100 +1,155 @@
+
 <!doctype html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <title>Wiki</title>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      display: flex;
-      height: 100vh;
-    }
-    #sidebar {
-      width: 320px;
-      border-right: 1px solid #ccc;
-      padding: 16px;
-      overflow-y: auto;
-      box-sizing: border-box;
-    }
-    #content {
-      flex: 1;
-      padding: 24px;
-      overflow-y: auto;
-      box-sizing: border-box;
-      max-width: 1000px;
-    }
-    a {
-      display: block;
-      margin: 6px 0;
-      color: #0366d6;
-      text-decoration: none;
-      word-break: break-word;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    pre {
-      background: #f4f4f4;
-      padding: 12px;
-      overflow-x: auto;
-    }
-    code {
-      font-family: Consolas, monospace;
-    }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GELIRADOTDEV | Wiki</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div id="sidebar">
-    <h2>Files</h2>
-    <div id="file-list">Loading...</div>
-  </div>
 
-  <div id="content">
-    <h1>Wiki</h1>
-    <p>Select a markdown file.</p>
-  </div>
+    <div id="sidebar">
 
-  <script>
-    const fileListEl = document.getElementById("file-list");
-    const contentEl = document.getElementById("content");
-    const params = new URLSearchParams(location.search);
-    const currentFile = params.get("file");
+        <!-- Branding -->
+        <div class="brand">
+            <div class="brand-logo"></div>
+            <div class="brand-text">
+<h2><a href="/">GELIRADOTDEV</a></h2>              
+            </div>
+        </div>
 
-    function loadMarkdown(file) {
-      fetch(file)
-        .then(r => {
-          if (!r.ok) throw new Error("Failed to load");
-          return r.text();
-        })
-        .then(md => {
-          contentEl.innerHTML = marked.parse(md);
-          document.title = file + " - Wiki";
-        })
-        .catch(() => {
-          contentEl.innerHTML = "<p>Failed to load file.</p>";
-        });
-    }
+     
 
-    fetch("files.json")
-      .then(r => r.json())
-      .then(files => {
-        fileListEl.innerHTML = "";
-        files.forEach(file => {
-          const a = document.createElement("a");
-          a.href = "?file=" + encodeURIComponent(file);
-          a.textContent = file;
-          fileListEl.appendChild(a);
-        });
+        <input
+            type="text"
+            id="search"
+            placeholder="Search files..."
+        >
 
-        if (currentFile) {
-          loadMarkdown(currentFile);
+        <!-- File Navigation -->
+        <div id="file-list">Loading...</div>
+
+       
+
+    </div>
+
+    <!-- Main Content -->
+    <div id="content">
+        <h1>Welcome to GELIRADOTDEV</h1>
+        <p>Select a markdown file from the sidebar.</p>
+    </div>
+
+    <script>
+        const fileListEl = document.getElementById("file-list");
+        const contentEl = document.getElementById("content");
+        const searchInput = document.getElementById("search");
+
+        const params = new URLSearchParams(location.search);
+        const currentFile = params.get("file");
+
+        // Load Markdown
+        function loadMarkdown(file) {
+            fetch(file)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Failed to load");
+                    }
+                    return response.text();
+                })
+                .then(md => {
+                    contentEl.innerHTML = marked.parse(md);
+                    document.title = file + " | GELIRADOTDEV";
+
+                    document.querySelectorAll("#sidebar a").forEach(a => {
+                        a.classList.toggle(
+                            "active",
+                            a.dataset.file === file
+                        );
+                    });
+                })
+                .catch(() => {
+                    contentEl.innerHTML = "<p>Failed to load file.</p>";
+                });
         }
-      })
-      .catch(() => {
-        fileListEl.textContent = "Failed to load files.json";
-      });
-  </script>
+
+        // Build Sidebar
+        fetch("files.json")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to load files.json");
+                }
+                return response.json();
+            })
+            .then(categories => {
+                fileListEl.innerHTML = "";
+
+                Object.entries(categories).forEach(([category, files]) => {
+
+                    const details = document.createElement("details");
+                    const summary = document.createElement("summary");
+
+                    summary.textContent = category;
+                    details.appendChild(summary);
+
+                    files.forEach(file => {
+                        const a = document.createElement("a");
+
+                        a.href = "?file=" + encodeURIComponent(file);
+                        a.textContent = file.split("/").pop().replace(".md", "");
+                        a.dataset.file = file;
+
+                        details.appendChild(a);
+
+                        if (file === currentFile) {
+                            details.open = true;
+                            a.classList.add("active");
+                        }
+                    });
+
+                    fileListEl.appendChild(details);
+                });
+
+                if (currentFile) {
+                    loadMarkdown(currentFile);
+                }
+            })
+            .catch(() => {
+                fileListEl.textContent = "Failed to load files.json";
+            });
+
+        // Search Sidebar
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.toLowerCase().trim();
+
+            document.querySelectorAll("#file-list details").forEach(category => {
+                const links = category.querySelectorAll("a");
+                const categoryName = category.querySelector("summary")
+                    .textContent.toLowerCase();
+
+                let hasMatch = false;
+
+                links.forEach(link => {
+                    const matches =
+                        link.textContent.toLowerCase().includes(query) ||
+                        categoryName.includes(query);
+
+                    link.style.display = matches ? "block" : "none";
+
+                    if (matches) hasMatch = true;
+                });
+
+                category.style.display = hasMatch ? "block" : "none";
+
+                if (query && hasMatch) {
+                    category.open = true;
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>

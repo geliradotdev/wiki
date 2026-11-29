@@ -1,35 +1,53 @@
-[
-  "README.md",
-  "common-commands.md",
-  "docs/docker/adguardhome.md",
-  "docs/docker/aria2.md",
-  "docs/docker/bitwarden.md",
-  "docs/docker/calibreweb.md",
-  "docs/docker/chromium.md",
-  "docs/docker/frigate.md",
-  "docs/docker/jdownloader.md",
-  "docs/docker/jellyfin.md",
-  "docs/docker/llama.md",
-  "docs/docker/netbootxyz.md",
-  "docs/docker/nextcloud.md",
-  "docs/docker/pihole.md",
-  "docs/docker/portrainer.md",
-  "docs/docker/pythonslim.md",
-  "docs/docker/qbittorent.md",
-  "docs/docker/sonarr-radar.md",
-  "docs/docker/ytdl.md",
-  "docs/install/docker.md",
-  "docs/networking/openwrt.md",
-  "docs/networking/private_ip.md",
-  "docs/pc-tips/configs/windows/gpedit.md",
-  "docs/pc-tips/cpu/ryzen/pbo.md",
-  "docs/server/adguardhome_orangepi.md",
-  "docs/server/alarm.md",
-  "docs/server/asuslight.md",
-  "docs/server/dns_asusac750l.md",
-  "docs/server/loop.md",
-  "docs/server/speaker.md",
-  "docs/server/welcome.md",
-  "docs/server/wifi.md",
-  "temp.md"
-]
+{
+  "General": [
+    "README.md",
+    "common-commands.md",
+    "temp.md"
+  ],
+  "docker": [
+    "docs/docker/adguardhome.md",
+    "docs/docker/aria2.md",
+    "docs/docker/bitwarden.md",
+    "docs/docker/calibreweb.md",
+    "docs/docker/chromium.md",
+    "docs/docker/debian-trouble.md",
+    "docs/docker/frigate.md",
+    "docs/docker/jdownloader.md",
+    "docs/docker/jellyfin.md",
+    "docs/docker/llama.md",
+    "docs/docker/netbootxyz.md",
+    "docs/docker/nextcloud.md",
+    "docs/docker/pihole.md",
+    "docs/docker/portrainer.md",
+    "docs/docker/pythonslim.md",
+    "docs/docker/qbittorent.md",
+    "docs/docker/sonarr-radar.md",
+    "docs/docker/ytdl.md"
+  ],
+  "install": [
+    "docs/install/docker.md"
+  ],
+  "networking": [
+    "docs/networking/openwrt.md",
+    "docs/networking/openwrt_firewall_guest.md",
+    "docs/networking/private_ip.md",
+    "docs/networking/rtac750L_rtac1200v2_openwrt.md",
+    "docs/networking/rtn12+b1_stockfirmware_restore.md"
+  ],
+  "server": [
+    "docs/server/adguardhome_orangepi.md",
+    "docs/server/alarm.md",
+    "docs/server/asuslight.md",
+    "docs/server/dns_asusac750l.md",
+    "docs/server/loop.md",
+    "docs/server/speaker.md",
+    "docs/server/welcome.md",
+    "docs/server/wifi.md"
+  ],
+  "ryzen": [
+    "docs/pc-tips/cpu/ryzen/pbo.md"
+  ],
+  "windows": [
+    "docs/pc-tips/configs/windows/gpedit.md"
+  ]
+}

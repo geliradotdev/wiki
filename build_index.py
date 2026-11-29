@@ -1,15 +1,24 @@
+
 import json
 from pathlib import Path
 
 root = Path(".")
-files = []
+files = {}
 
 for p in root.rglob("*.md"):
-    files.append(str(p).replace("\\", "/"))
+    if "node_modules" in p.parts:
+        continue
 
-files.sort()
+    category = p.parent.name if p.parent != root else "General"
+
+    files.setdefault(category, []).append(
+        str(p).replace("\\", "/")
+    )
+
+for category in files:
+    files[category].sort()
 
 with open("files.json", "w", encoding="utf-8") as f:
     json.dump(files, f, indent=2)
 
-print("files.json generated")
+print("Hierarchical files.json generated")

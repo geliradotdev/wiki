@@ -5,6 +5,8 @@
 echo -e "nameserver 127.0.0.1" | sudo tee /etc/resolv.conf
 
 
+
+
 # command
 
 docker run -d \
@@ -21,3 +23,6 @@ docker run -d \
   -p 784:784/udp \
   -p 8853:8853/udp \
   adguard/adguardhome
+
+
+  
