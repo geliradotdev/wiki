@@ -34,6 +34,9 @@
     "docs/networking/rtac750L_rtac1200v2_openwrt.md",
     "docs/networking/rtn12+b1_stockfirmware_restore.md"
   ],
+  "projects": [
+    "docs/projects/Matchup Capstone Project.md"
+  ],
   "server": [
     "docs/server/adguardhome_orangepi.md",
     "docs/server/alarm.md",
