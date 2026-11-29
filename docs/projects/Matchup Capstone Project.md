@@ -5,8 +5,9 @@
 **Institution:** University of Cebu – Banilad Campus  
 **Class:** 2026
 
-## Project Link
-[matchup.gelira.dev](https://matchup.gelira.dev)
+## Project Links
+- [Live Website](https://matchup.gelira.dev)
+- [GitHub Repository](https://github.com/geliradotdev/matchup)
 
 ## Project Owners
 - Gelira, F.R.
