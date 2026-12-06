@@ -77,7 +77,7 @@ export default {
     // Homepage
     if (url.pathname === "/") {
       return Response.json({
-        name: "links",
+        name: "Gelira Links",
         status: "online"
       });
     }
@@ -99,9 +99,9 @@ export default {
 
     try {
       // Find link in D1
-      const link = await env.links(edit here enter your D1 database name)
+      const link = await env.links
         .prepare(
-          "SELECT destination FROM links WHERE slug = ? LIMIT 1"
+          "SELECT id, destination FROM links WHERE slug = ? LIMIT 1"
         )
         .bind(slug)
         .first();
@@ -129,6 +129,16 @@ export default {
         });
       }
 
+      // Record click (GET requests only)
+      if (request.method === "GET") {
+        await env.links
+          .prepare(
+            "INSERT INTO clicks (link_id) VALUES (?)"
+          )
+          .bind(link.id)
+          .run();
+      }
+
       // Redirect
       return Response.redirect(destination.toString(), 302);
 
@@ -141,5 +151,6 @@ export default {
     }
   }
 };
+
 
 -- test and deploy
