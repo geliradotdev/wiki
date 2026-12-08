@@ -14,9 +14,9 @@ localpolicy/securityoptions/
 
 
 # Security Policy:
-UAC: Behavior of the elevation prompt for administrators in Admin Approval Mode:  elevate without prompting
-UAC: Behavior of the elevation prompt for standard users: elevate without prompting
-UAC: switch to the secure desktop when prompting for elevation: disabled
+####  UAC: Behavior of the elevation prompt for administrators in Admin Approval Mode:  elevate without prompting
+#### UAC: Behavior of the elevation prompt for standard users: elevate without prompting
+#### UAC: switch to the secure desktop when prompting for elevation: disabled
 
 
 
