@@ -2,6 +2,7 @@
   "General": [
     "README.md",
     "common-commands.md",
+    "nano.md",
     "temp.md"
   ],
   "docker": [
@@ -34,8 +35,12 @@
     "docs/networking/rtac750L_rtac1200v2_openwrt.md",
     "docs/networking/rtn12+b1_stockfirmware_restore.md"
   ],
+  "pc-tips": [
+    "docs/pc-tips/quickassist_administration.md"
+  ],
   "projects": [
     "docs/projects/Matchup Capstone Project.md",
+    "docs/projects/simplewifi.md",
     "docs/projects/urlshorterner.md"
   ],
   "server": [
@@ -50,8 +55,5 @@
   ],
   "ryzen": [
     "docs/pc-tips/cpu/ryzen/pbo.md"
-  ],
-  "windows": [
-    "docs/pc-tips/configs/windows/gpedit.md"
   ]
 }
