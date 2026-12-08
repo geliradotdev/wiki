@@ -30,5 +30,13 @@ runas /user:.\Administrator powershell.exe
 UI prompt 
 powershell or cmd -- shift+right click -- sign as different user
 
-source:
-- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/user-account-control-switch-to-the-secure-desktop-when-prompting-for-elevation
+# Disclaimer
+
+This method is not recommended, as it bypasses certain Windows built-in security protections. Please review the external links provided for reference, particularly the official Microsoft documentation. Use this method at your own risk.
+
+# external links
+
+
+Youtube video: https://www.youtube.com/watch?v=UeTj8jzzsWY
+
+source: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/user-account-control-switch-to-the-secure-desktop-when-prompting-for-elevation
