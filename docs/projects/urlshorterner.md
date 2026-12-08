@@ -46,6 +46,14 @@ CREATE TABLE links (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+
+
+CREATE TABLE clicks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    link_id INTEGER NOT NULL,
+    clicked_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (link_id) REFERENCES links(id)
+)
 -- then execute
 
 ## Go to explore data
