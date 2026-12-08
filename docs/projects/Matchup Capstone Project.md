@@ -11,5 +11,5 @@
 
 ## Project Owners
 - Gelira, F.R.
-- Dolino, M.K.
+- Dolino, M.N.
 - Miraflores, B.J.
